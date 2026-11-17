@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "34f7d769-e180-4f0f-a415-ea3ba413adb1",
     "name": "CODER - 95280",
-    "description": "Colección de endpoints del proyecto base de la comisión 95270 (Backend II). Requiere el servidor corriendo en localhost con el PORT definido en .env.",
+    "description": "Colección de endpoints del proyecto base de la comisión 95280 (Backend II). Requiere el servidor corriendo en localhost con el PORT definido en .env.\n\nLa autenticación se maneja con JWT guardado en la cookie httpOnly `currentUser`. Postman guarda la cookie automáticamente al hacer login, por lo que `GET /api/sessions/current` funciona sin configurar headers.\n\nFlujo sugerido: Register → Login → Current → Logout → Current (debería devolver 401).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "11343483"
   },
@@ -25,7 +25,136 @@
                 "health"
               ]
             },
-            "description": "Devuelve un estado simple para confirmar que el servidor está activo."
+            "description": "Devuelve un estado simple para confirmar que el servidor está activo.\n\nRespuesta 200: `{ \"status\": \"ok\", \"message\": \"Servidor activo desde Controller\" }`"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sessions",
+      "item": [
+        {
+          "name": "Registrar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    if (body.data && body.data._id) {",
+                  "        pm.collectionVariables.set('user_id', body.data._id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Juan\",\n  \"last_name\": \"Pérez\",\n  \"email\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sessions/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sessions",
+                "register"
+              ]
+            },
+            "description": "Registra un nuevo usuario con rol `user`. El email se normaliza (trim + lowercase) y la contraseña se guarda hasheada con bcrypt.\n\nCampos obligatorios: `first_name`, `last_name`, `email`, `password`.\n\nRespuestas:\n- 201: `{ \"data\": <usuario creado> }` (guarda `_id` en la variable `user_id`)\n- 400: faltan campos obligatorios\n- 409: ya existe un usuario con ese email"
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sessions/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sessions",
+                "login"
+              ]
+            },
+            "description": "Valida credenciales y genera un JWT (`{ id, email }`) que se envía en la cookie httpOnly `currentUser` (duración 1 hora).\n\nRespuestas:\n- 200: `{ \"status\": \"success\", \"message\": \"Inicio de sesión exitoso\" }` + cookie `currentUser`\n- 400: faltan email o password\n- 401: credenciales inválidas\n- 500: error interno"
+          },
+          "response": []
+        },
+        {
+          "name": "Usuario actual",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sessions/current",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sessions",
+                "current"
+              ]
+            },
+            "description": "Ruta protegida por `authMiddleware`. Lee el JWT desde la cookie `currentUser` y devuelve el payload decodificado.\n\nRespuestas:\n- 200: `{ \"status\": \"success\", \"data\": { id, email, iat, exp } }`\n- 401: no se envió token o el token es inválido/expirado"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sessions/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sessions",
+                "logout"
+              ]
+            },
+            "description": "Elimina la cookie `currentUser`.\n\nRespuesta 200: `{ \"status\": \"success\", \"message\": \"Cierre de sesión exitoso\" }`"
           },
           "response": []
         }
@@ -36,6 +165,14 @@
     {
       "key": "base_url",
       "value": "http://localhost:3000"
+    },
+    {
+      "key": "user_email",
+      "value": "juan.perez@test.com"
+    },
+    {
+      "key": "user_password",
+      "value": "123456"
     },
     {
       "key": "user_id",
