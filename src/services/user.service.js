@@ -10,3 +10,13 @@ import { UserModel } from "../models/user.model.js"
 export const getUserByEmail = async email => {
     return await UserModel.findOne({ email })
 }
+
+
+/**
+ * Busca un usuario por ID.
+ * @param {id} id - ID Usuario.
+ * @returns {Promise<import("mongoose").Document | null>}
+ */
+export const getUserById = async id => {
+    return await UserModel.findById(id)
+}

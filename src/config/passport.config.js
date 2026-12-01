@@ -5,7 +5,8 @@ import bcrypt from 'bcrypt';
 import {UserModel} from '../models/user.model.js';
 import { getUserByEmail } from '../services/user.service.js';
 import { createHash, isValidPassword } from '../utils/password.utils.js';
-// import {env} from './config.js';
+import {env} from './config.js';
+import { getUserById } from '../services/user.service.js';
 
 passport.use(
  'register', new LocalStrategy(
@@ -75,5 +76,41 @@ passport.use(
         }
     )
 )
+
+
+const cookieExtractor = req => {
+    let token = null
+
+    if (req && req.cookies) {
+        token = req.cookies.currentUser
+    }
+
+    return token
+}
+
+
+passport.use(
+ 'current', new JwtStrategy(
+    {
+        jwtFromRequest: cookieExtractor,
+        secretOrKey: env.JWT_SECRET,
+    },
+    async (jwtPayload, done) => {
+        try {
+            const user = await getUserById( jwtPayload.id );
+
+            if(!user) {
+                return done(null, false, { message: 'Invalid User', status: 401 });
+            }
+           
+            return done(null, user);
+        }
+        catch (error) {
+            return done(error);
+        }
+    }
+    )
+ )
+
 
 export default passport;
