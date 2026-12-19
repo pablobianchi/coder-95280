@@ -1,53 +1,7 @@
 import { EventModel } from "../models/event.model.js"
-import { createEvent,findEvents } from "../repositories/event.repository.js"
+import { createEvent,findEvents, updateEventStatus } from "../repositories/event.repository.js"
 import { EVENT_STATUS } from '../constants/event-status.js';
 
-
-/*
-const toMongoFilter = ({ status, category, location, dateFrom, dateTo, search }) => {
-    const filter = {}
-
-    // Coincidencia exacta
-    if (status) filter.status = status
-    if (category) filter.category = category
-
-    // Coincidencia parcial sin distinguir mayúsculas: 'buenos' encuentra 'Buenos Aires'
-    if (location) {
-        filter.location = { $regex: escapeRegex(location), $options: 'i' }
-    }
-
-    // Rango de fechas: $gte (mayor o igual) y $lte (menor o igual)
-    if (dateFrom || dateTo) {
-        filter.date = {}
-        if (dateFrom) filter.date.$gte = dateFrom
-        if (dateTo) filter.date.$lte = dateTo
-    }
-
-    // Búsqueda por texto en title O description
-    if (search) {
-        const textRegex = { $regex: escapeRegex(search), $options: 'i' }
-        filter.$or = [{ title: textRegex }, { description: textRegex }]
-    }
-
-    return filter
-}
-*/
-
-const toMongoFilter = ({ status, category, search }) => {
-    const filter = {}
-
-    // Coincidencia exacta
-    if (status) filter.status = status
-    if (category) filter.category = category
-     
-    // Búsqueda por texto en title O description
-    if (search) {
-        const textRegex = { $regex: search, $options: 'i' }
-        filter.$or = [{ title: textRegex }, { description: textRegex }]
-    }
-
-    return filter
-}
 
 export const getAllEvents = async (filters, pagination ) => {
 
@@ -108,6 +62,18 @@ export const updateEventService = async( id, title, description ) => {
             title,
             description
     })
+
+
+}
+
+export const updateEventStatusService = async( event, newStatus ) => {
+
+    //TODO: AGREGAR TODAS VALIDACIONES DE REGLAS DE NEGOCIO
+    /*
+        1.- validar que el status que llega es un status valido ( tenemos el emun )
+        2.- validar que el estado nuevo sea adminitido desde el estado actual del evento
+    */
+    return await updateEventStatus( event.id , newStatus )
 
 
 }

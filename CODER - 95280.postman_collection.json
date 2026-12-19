@@ -472,7 +472,7 @@
           "response": []
         },
         {
-          "name": "Cancelar evento",
+          "name": "Actualizar Estado",
           "request": {
             "method": "PATCH",
             "header": [
@@ -491,7 +491,7 @@
               }
             },
             "url": {
-              "raw": "{{base_url}}/api/events/:eventId/status",
+              "raw": "{{base_url}}/api/events/:eventId/:status",
               "host": [
                 "{{base_url}}"
               ],
@@ -499,57 +499,20 @@
                 "api",
                 "events",
                 ":eventId",
-                "status"
+                ":status"
               ],
               "variable": [
                 {
                   "key": "eventId",
-                  "value": ""
+                  "value": "6b208d04d64c4a342b27ab20"
+                },
+                {
+                  "key": "status",
+                  "value": "published"
                 }
               ]
             },
             "description": "Requiere estar logueado como el organizer dueño del evento (o como admin). event.service.js (cancelEvent) valida que el evento no esté ya cancelado ni finalizado; si es válido, persiste status: 'cancelled'."
-          },
-          "response": []
-        },
-        {
-          "name": "Publicar evento",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"published\"\n}",
-              "options": {
-                "raw": {
-                  "language": "text"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/events/:eventId/status",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "events",
-                ":eventId",
-                "status"
-              ],
-              "variable": [
-                {
-                  "key": "eventId",
-                  "value": ""
-                }
-              ]
-            },
-            "description": "Requiere estar logueado como el organizer dueño del evento (o como admin). Reemplazar :eventId por un evento en estado draft con fecha futura. event.service.js (publishEvent) valida event.status === 'draft' y event.date directamente contra la fecha de hoy; si es válido, persiste status: 'published'."
           },
           "response": []
         }

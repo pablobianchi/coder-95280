@@ -1,4 +1,4 @@
-import { createEventService, updateEventService, getAllEvents } from "../services/event.service.js" 
+import { createEventService, updateEventService, updateEventStatusService, getAllEvents } from "../services/event.service.js" 
 import { EVENT_STATUS } from "../constants/event-status.js"
 import { isValidId, isValidDate } from "../utils/validation.utils.js"
 import { ValidationError } from "../utils/validation-error.js";
@@ -132,27 +132,15 @@ export const updateEvent = async (req, res) => {
 export const updateEventStatus = async (req, res) => {
     try {
 
-        //TODO: VALIDAR DATOS DE ENTRADA
+        //TODO: VALIDAR DATOS DE ENTRADA      
+        const { status } = req.params
 
-        /*
+        const updatedEvent = await updateEventStatusService( req.event, status )
 
-        1.- validar que el status que llega es un status valido ( tenemos el emun )
-        2.- validar que el estado nuevo sea adminitido desde el estado actual del evento
-
-        */
-
-        /*
-        
-        const { title, description } = req.body
-
-        const updatedEvent = await updateEventService( req.event.id, title, description )
-
-        res.status(200).json({ status: 'success', message: updatedEvent })
-        */
-        res.status(200).json({ status: 'success', message: "" })
+        res.status(200).json({ status: 'success', message: "" , data: updatedEvent })
         
     }
     catch (error) {
-        res.status(500).json({ error: 'Error al crear el Evento', info : error.toString() })
+        throw error
     }
 }

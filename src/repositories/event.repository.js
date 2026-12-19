@@ -5,6 +5,25 @@ export const createEvent = async eventData => {
 }
 
 /**
+ * Actualiza solo los campos recibidos y devuelve el evento actualizado (con populate).
+ * runValidators: true → también se respetan min, enum, required del modelo.
+ */
+export const updateEventStatus = async (id, status) => {
+//TODO: que retorne un DTO
+
+    return await EventModel.findByIdAndUpdate(
+        id,
+        {
+            status: status,
+        },
+        { returnDocument: 'after', runValidators: true }
+    )
+        .populate('category', 'name')
+        .populate('organizer', 'first_name last_name')
+        .lean()
+}
+
+/**
  * Lista eventos con filtros, paginación y orden.
  * Devuelve la página pedida y el total (sin paginar) para armar los metadatos.
  */
