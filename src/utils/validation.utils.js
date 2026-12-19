@@ -8,6 +8,21 @@ import { isValidObjectId } from 'mongoose'
  */
 export const isValidId = id => isValidObjectId(id)
 
+/**
+ * Evalua un input para ver si es una Fecha válida
+ * @param {*} value 
+ * @returns boolean
+ */
+export const isValidDate = value => {
+    
+    const valid_date = new Date(value)
+
+    if ( valid_date.toString() == "Invalid Date" || Number.isNaN(valid_date.getTime())) {
+        return false
+    }
+
+    return true
+}
 
 
-export const isValidObjectId = (id) => /^[a-f\d]{24}$/i.test(id)
+//export const isValidObjectId = (id) => /^[a-f\d]{24}$/i.test(id)

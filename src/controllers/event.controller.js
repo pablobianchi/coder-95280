@@ -1,5 +1,8 @@
 import { createEventService, updateEventService, getAllEvents } from "../services/event.service.js" 
-import { env } from "../config/config.js"
+import { EVENT_STATUS } from "../constants/event-status.js"
+import { isValidId, isValidDate } from "../utils/validation.utils.js"
+import { ValidationError } from "../utils/validation-error.js";
+
 /**
  * @param {import("express").Request} req
  * @param {import("express").Response} res
@@ -7,12 +10,63 @@ import { env } from "../config/config.js"
 export const getEvents = async ( req, res) => {
     try{
 
-        const lEvents = await getAllEvents();
+        //SACO LOS FILTROS DE LOS QUERY PARAMS
+        const filters = {}
+
+        const {status, category, location, search, dateFrom, dateTo } = req.query
+        
+        // Si no piden estado, mostramos solo los publicados (lo que ve cualquier visitante)
+        
+        if (status === undefined) {
+            filters.status = EVENT_STATUS.PUBLISHED
+        } else if (Object.values(EVENT_STATUS).includes(status) ) {
+            filters.status = status
+        } else {
+            throw new ValidationError(`status inválido. Valores permitidos: ${EVENT_STATUS.join(', ')}`)
+        }
+            
+        if (category !== undefined) {
+            
+            if (!isValidId(category)) {
+                throw new ValidationError('category tiene que ser un id válido')
+            }
+            filters.category = category
+        }
+
+        if (location) filters.location = String(location).trim()
+        if (search) filters.search = String(search).trim()
+
+        if (dateFrom !== undefined ){
+            if( isValidDate( dateFrom ) ){
+
+                filters.dateFrom = new Date(dateFrom)
+            }
+            else{
+                throw new ValidationError('dateFrom no es una Fecha válida')
+            }
+        }
+        
+        if (dateTo !== undefined ){
+            if( isValidDate( dateTo ) ){
+
+                filters.dateTo = new Date(dateTo)
+            }
+            else{
+                throw new ValidationError('dateTo no es una Fecha válida')
+            }
+        }
+
+        //PAGINATION
+        //TODO: validar
+        const {page, limit, sort } = req.query
+        const pagination = { "page":page, "limit": limit , sort: sort }
+
+        const lEvents = await getAllEvents(filters, pagination);
 
         res.status(200).json({data:lEvents})
     }
     catch( error ){
-        res.status( 500 ).json({ status: 'error', message: 'Error interno del servidor' });
+        throw error
     }
 } 
 

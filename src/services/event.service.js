@@ -1,6 +1,7 @@
 import { EventModel } from "../models/event.model.js"
-import { createEvent } from "../repositories/event.repository.js"
+import { createEvent,findEvents } from "../repositories/event.repository.js"
 import { EVENT_STATUS } from '../constants/event-status.js';
+
 
 /*
 const toMongoFilter = ({ status, category, location, dateFrom, dateTo, search }) => {
@@ -48,34 +49,20 @@ const toMongoFilter = ({ status, category, search }) => {
     return filter
 }
 
-export const getAllEvents = async id => {
+export const getAllEvents = async (filters, pagination ) => {
 
-    /**
-     * 
-     * EventModel.find(mongoFilter)
-            .populate('category', CATEGORY_FIELDS)
-            .populate('organizer', ORGANIZER_FIELDS)
-            .sort(toMongoSort(sort))
-            .skip(skip)
-            .limit(limit)
-            .lean(),
-     */
+    //TODO: Validar reglas de negocio en filters y pagination
 
+    const { events, total } = await findEvents(filters, pagination)
 
-            const  [adventures, total]  =  await EventModel.findAndCount(toMongoFilter({"status":"published"}))
+    return {
+        data: events,
+        page: pagination.page,
+        limit: pagination.limit,
+        total,
+        totalPages: Math.ceil(total / pagination.limit)
+    }
 
-            console.log( total )
-
-
-
-
-    return await EventModel.find(toMongoFilter({"status":"published"}))
-                    .populate('category', 'name' )
-                    .populate( 'organizer', 'first_name' )
-                    .sort({"title":-1})
-                    .skip(0)
-                    .limit(20)
-                    .lean()
                     
 
 }

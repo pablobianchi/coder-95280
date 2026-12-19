@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "34f7d769-e180-4f0f-a415-ea3ba413adb1",
+    "_postman_id": "9775e03d-34bc-40ae-a406-d30047fd5561",
     "name": "CODER - 95280",
     "description": "Colección de endpoints del proyecto base de la comisión 95280 (Backend II). Requiere el servidor corriendo en localhost con el PORT definido en .env.\n\nLa autenticación se maneja con JWT guardado en la cookie httpOnly `currentUser`. Postman guarda la cookie automáticamente al hacer login, por lo que `GET /api/sessions/current` funciona sin configurar headers.\n\nFlujo sugerido: Register → Login → Current → Logout → Current (debería devolver 401).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -96,7 +96,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\"\n}",
+              "raw": "{\n    \"email\": \"{{user_email}}\",\n    \"password\": \"{{user_password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -155,6 +155,401 @@
               ]
             },
             "description": "Elimina la cookie `currentUser`.\n\nRespuesta 200: `{ \"status\": \"success\", \"message\": \"Cierre de sesión exitoso\" }`"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Obtener Evento x ID",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events/:idEvento",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":idEvento"
+              ],
+              "variable": [
+                {
+                  "key": "idEvento",
+                  "value": "6aa89adaf4145c9c85c5ce9a"
+                }
+              ]
+            },
+            "description": "Devuelve el listado de eventos registrados."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener todos los eventos",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events?status=draft&page=1&limit=1&sort=-date&location=buenos&category=6b207061c717aefe806cb82d&dateFrom=2026-12-12&dateTo=2027-01-01",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "draft"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "1"
+                },
+                {
+                  "key": "sort",
+                  "value": "-date"
+                },
+                {
+                  "key": "location",
+                  "value": "buenos"
+                },
+                {
+                  "key": "category",
+                  "value": "6b207061c717aefe806cb82d"
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "2026-12-12"
+                },
+                {
+                  "key": "dateTo",
+                  "value": "2027-01-01"
+                }
+              ]
+            },
+            "description": "Devuelve el listado de eventos registrados."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener todas las Categorías",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ""
+              ]
+            },
+            "description": "Devuelve el listado de eventos registrados."
+          },
+          "response": [
+            {
+              "name": "Obtener todas las Categorías",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/categories/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "102"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"66-wUhlEhbaxrxGBaLUP9oKptUKpT8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 14 Dec 2026 22:50:18 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"_id\": \"6b207061c717aefe806cb82d\",\n    \"name\": \"curso\"\n  },\n  {\n    \"_id\": \"6b2070b0cfed619cea58682c\",\n    \"name\": \"Meetup\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Crear evento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"FINALIZADO\",\n    \"description\": \"Con Organizer\",\n    \"category\": \"6b207061c717aefe806cb82d\",\n    \"date\": \"2027-01-01\",\n    \"location\": \"Buenos Aires\",\n    \"capacity\": 50,\n    \"price\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events"
+              ]
+            },
+            "description": "Crea un evento. Campos como fecha, cupo o categoría se incorporan más adelante en el curso."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar evento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Charla de Node.js11111111\",\n  \"description\": \"Introducción a Backend con Node y Express 14/09\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events/:idEvento",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":idEvento"
+              ],
+              "variable": [
+                {
+                  "key": "idEvento",
+                  "value": "6b0e1b09fc78701486c77c38"
+                }
+              ]
+            },
+            "description": "Crea un evento. Campos como fecha, cupo o categoría se incorporan más adelante en el curso."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar eventos con filtros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/events?status=published&page=1&limit=5&sort=-date",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "published"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "sort",
+                  "value": "-date"
+                }
+              ]
+            },
+            "description": "Filtros combinables por query params: status, category, location, dateFrom, dateTo, search, page, limit, sort. La respuesta incluye data, page, limit, total y totalPages. limit nunca supera 50 aunque se pida más; sort cae al default ('date') si no es uno de los campos permitidos. Cada evento de \"data\" viene transformado con EventListDTO (adelanto de clase 8, lectura 3): _id pasa a llamarse id; la paginación (page/limit/total/totalPages) no cambia."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar evento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":eventId",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Requiere estar logueado como el organizer dueño del evento (o como admin). event.service.js (cancelEvent) valida que el evento no esté ya cancelado ni finalizado; si es válido, persiste status: 'cancelled'."
+          },
+          "response": []
+        },
+        {
+          "name": "Publicar evento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/events/:eventId/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "events",
+                ":eventId",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "eventId",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Requiere estar logueado como el organizer dueño del evento (o como admin). Reemplazar :eventId por un evento en estado draft con fecha futura. event.service.js (publishEvent) valida event.status === 'draft' y event.date directamente contra la fecha de hoy; si es válido, persiste status: 'published'."
           },
           "response": []
         }
